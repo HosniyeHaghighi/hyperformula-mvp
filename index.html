@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperFormula</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>پیش‌فاکتور</h1>
+
+        <div class="invoice-details">
+            <div class="detail-group">
+                <label for="invoiceNumber">شماره فاکتور:</label>
+                <input type="text" id="invoiceNumber" value="INV-001">
+            </div>
+            <div class="detail-group">
+                <label for="invoiceDate">تاریخ:</label>
+                <input type="date" id="invoiceDate" value="2025-07-30">
+            </div>
+        </div>
+
+        <div class="items-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>شرح کالا</th>
+                        <th>تعداد</th>
+                        <th>قیمت واحد</th>
+                        <th>جمع</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceItems">
+                    <tr class="item-row">
+                        <td>
+                            <select class="item-select">
+                            </select>
+                        </td>
+                        <td><input type="number" class="item-quantity" value="1" min="1"></td>
+                        <td><input type="number" class="item-unit-price" value="0" readonly></td>
+                        <td class="item-total">0</td>
+                        <td><button class="remove-item-btn">حذف</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <button id="addItemBtn">افزودن ردیف</button>
+        </div>
+
+        <div class="summary">
+            <div class="summary-row">
+                <label>جمع کل (بدون مالیات):</label>
+                <span id="subtotal">0</span>
+            </div>
+            <div class="summary-row">
+                <label for="taxRate">مالیات (%):</label>
+                <input type="number" id="taxRate" value="9">
+            </div>
+            <div class="summary-row">
+                <label>مبلغ مالیات:</label>
+                <span id="taxAmount">0</span>
+            </div>
+            <div class="summary-row">
+                <label>تخفیف (5%):</label>
+                <span id="discountAmount">0</span>
+            </div>
+            <div class="summary-row total">
+                <label>مبلغ قابل پرداخت:</label>
+                <span id="grandTotal">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/hyperformula@3.0.0/dist/hyperformula.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
